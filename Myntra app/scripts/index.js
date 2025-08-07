@@ -1,4 +1,37 @@
-let itemContainerElement=document.querySelector(`.items-container`);
+let bagItems;
+onLoad();
+
+function onLoad(){
+let bagItemsStr=localStorage.getItem('bagItems');
+bagItems=bagItemsStr ? JSON.parse(bagItemsStr):[];
+displayItemOnHomepage();
+displayBagIcon();
+}
+
+function addToBag(itemId){
+bagItems.push(itemId);
+localStorage.setItem('bagItems',JSON.stringify(bagItems));
+ displayBagIcon(); 
+}
+
+function displayBagIcon(){
+  let bagItemCountElement=document.querySelector(`.bag-item-count`);
+  if(bagItems.length > 0){
+    bagItemCountElement.style.visibility='visible';
+    bagItemCountElement.innerText=bagItems.length;
+  }
+  else{
+    bagItemCountElement.style.visibility='hidden';
+  }
+
+  }
+  
+
+function displayItemOnHomepage(){
+  let itemContainerElement=document.querySelector(`.items-container`);
+  if(!itemContainerElement){
+    return;
+  }
 
 let innerHtml='';
 items.forEach(item =>{
@@ -15,10 +48,12 @@ items.forEach(item =>{
                     <span class="original-price">₹${item.original_price}</span>
                     <span class="discount">(${item.discount_percentage}% OFF)</span>
                 </div>
-                <button class="btn-add-bag">Add To Bag</button>
+                <button class="btn-add-bag" onclick="addToBag(${item.id})">Add To Bag</button>
             </div>
           
           `
 });
 itemContainerElement.innerHTML = innerHtml;
+
+}
 
